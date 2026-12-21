@@ -1,0 +1,5 @@
+---
+sitemap: false
+---
+User-agent: *
+Sitemap: {{ '/sitemap.xml' | absolute_url }}

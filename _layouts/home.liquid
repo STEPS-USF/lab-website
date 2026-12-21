@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<div class="home">
+  <article class="home-main">
+    <h1>Welcome to the {{ site.title }}</h1>
+    {% if page.notice %}
+      <div class="notice">{{ page.notice | markdownify }}</div>
+    {% endif %}
+    {% if page.photo %}
+      <img class="home-photo" src="{{ page.photo | prepend: '/assets/img/' | relative_url }}" alt="{{ page.photo_alt }}">
+    {% endif %}
+    {{ content }}
+  </article>
+
+  <aside class="home-news" aria-labelledby="news-heading">
+    <h2 id="news-heading">News</h2>
+    {% include news_list.liquid limit=page.news_limit %}
+    {% if site.news.size > page.news_limit %}
+      <p class="news-more"><a href="{{ '/news/' | relative_url }}">All news</a></p>
+    {% endif %}
+  </aside>
+</div>

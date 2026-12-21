@@ -1,0 +1,11 @@
+{%- comment -%} Newest first. `limit` is optional. {%- endcomment -%}
+{%- assign items = site.news | sort: 'date' | reverse -%}
+{%- assign max = include.limit | default: items.size -%}
+<ul class="news-list">
+  {%- for item in items limit: max %}
+    <li>
+      <time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%B %Y' }}</time>
+      {{ item.content }}
+    </li>
+  {%- endfor %}
+</ul>

@@ -1,0 +1,8 @@
+# Local preview: `docker compose up`, then open http://localhost:8080
+services:
+  site:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - .:/srv/jekyll

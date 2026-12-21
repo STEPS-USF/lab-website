@@ -1,0 +1,30 @@
+---
+layout: page
+---
+{{ content }}
+{% for group in site.data.team %}
+  <section class="team-group">
+    <h2>{{ group.heading }}</h2>
+    {% for m in group.members %}
+      <div class="member">
+        {% if m.photo %}
+          <img class="member-photo" src="{{ m.photo | prepend: '/assets/img/team/' | relative_url }}" alt="{{ m.name }}">
+        {% else %}
+          <img class="member-photo" src="{{ '/assets/img/team/placeholder.svg' | relative_url }}" alt="">
+        {% endif %}
+        <div>
+          <h3>{% if m.url %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</h3>
+          {% if m.role %}<p class="member-role">{{ m.role }}</p>{% endif %}
+          {% if m.email %}<p class="member-role">Email: {{ m.email | replace: '@', ' at ' }}</p>{% endif %}
+          {% if m.details %}
+            <ul>
+              {% for d in m.details %}
+                <li>{{ d | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+{% endfor %}

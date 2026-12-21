@@ -1,0 +1,32 @@
+# The Team page is built from this file. Groups and people appear in this order.
+#
+# For each person only `name` is required. Optional fields:
+#   url, role, email, photo (a file in assets/img/team/), details (a list; Markdown links work)
+#
+# When someone joins, also add them to `scholar` in _config.yml so their name is bold in papers.
+
+- heading: Director
+  members:
+    - name: Kaushal Kafle
+      url: https://kaushalkafle.com/
+      role: Assistant Professor, University of South Florida
+      email: kafle@usf.edu
+      # photo: kaushal-kafle.jpg
+      details:
+        - PhD in Computer Science, William & Mary, advised by [Prof. Adwait Nadkarni](https://www.adwaitnadkarni.com/)
+
+- heading: Students
+  members:
+    - name: Madhav Aryal
+      # role: PhD Student
+      # url: https://...
+      # photo: madhav-aryal.jpg
+      # details:
+      #   - Research interests: ...
+
+    # - name: Sudipa ...
+    #   role: PhD Student
+
+# - heading: Alumni
+#   members:
+#     - name: ...

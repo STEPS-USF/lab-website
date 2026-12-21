@@ -1,0 +1,163 @@
+// All of the lab's own styling. To change the site's colors, edit this block.
+:root {
+  --lab-navbar: #00305c;
+  --lab-panel: #f3f5f9;
+  --lab-rule: #dfe3e8;
+  --lab-muted: #5a6470;
+
+  --global-text-color: #22272e;
+  --global-theme-color: #1a6aa3; // links
+  --global-hover-color: #0f4a75;
+  --global-divider-color: var(--lab-rule);
+  --global-code-bg-color: var(--lab-panel);
+}
+
+body {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: inherit;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1, .post .post-title { font-size: 2.1rem; font-weight: 400; margin: 0 0 1rem; }
+h2 { font-size: 1.55rem; font-weight: 400; margin: 2.25rem 0 0.9rem; }
+h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 0.25rem; }
+
+.post .post-header { margin-bottom: 1.5rem; border-bottom: 1px solid var(--lab-rule); }
+.post .post-description:empty { display: none; }
+
+// Navbar -----------------------------------------------------------------
+#navbar.navbar {
+  background-color: var(--lab-navbar);
+  border-bottom: 0;
+  opacity: 1;
+
+  .navbar-brand { color: #fff; font-size: 1.2rem; font-weight: 600; white-space: normal; }
+  .nav-link { color: rgba(255, 255, 255, 0.78); }
+  .nav-link:hover, .nav-item.active > .nav-link { color: #fff; }
+  .nav-item.active > .nav-link { font-weight: 600; }
+  a:hover { text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .icon-bar { background-color: #fff; }
+}
+
+// Home -------------------------------------------------------------------
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.home-photo { width: 100%; height: auto; border-radius: 6px; margin: 0.5rem 0 1.25rem; }
+
+.notice {
+  border: 1px solid var(--lab-navbar);
+  background: var(--lab-panel);
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.25rem;
+  p:last-child { margin-bottom: 0; }
+}
+
+.home-news {
+  background: var(--lab-panel);
+  border: 1px solid var(--lab-rule);
+  border-radius: 4px;
+  padding: 1.1rem 1.25rem;
+  font-size: 1rem;
+  h2 { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.75rem; }
+}
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li + li { margin-top: 1rem; }
+  time { display: block; color: var(--lab-muted); font-size: 0.95rem; }
+  p { margin: 0; }
+}
+
+.news-more { margin: 1rem 0 0; }
+
+// Team -------------------------------------------------------------------
+.member {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  ul { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+}
+
+.member-photo {
+  flex: none;
+  width: 120px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.member-role { margin: 0; color: var(--lab-muted); }
+
+// Publications -----------------------------------------------------------
+.publications {
+  margin-top: 0;
+
+  ol.bibliography li {
+    margin-bottom: 1.4rem;
+
+    .row { display: block; margin: 0; }
+    .row > div { max-width: none; width: auto; padding: 0; }
+
+    .title { font-weight: 600; color: #1d2c45; font-size: 1.1rem; }
+    .author > em { border-bottom: 0; font-weight: 600; } // lab members
+    .periodical { font-style: italic; }
+    .periodical em { font-style: inherit; }
+    .periodical:empty { display: none; }
+
+    .hidden { text-align: left; }
+    .bibtex pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    .links { margin-top: 0.3rem; }
+    .links a.btn {
+      border: 1px solid var(--lab-rule);
+      border-radius: 3px;
+      background: var(--lab-panel);
+      color: var(--global-theme-color);
+      font-size: 0.875rem;
+      line-height: 1.4;
+      padding: 0.1rem 0.6rem;
+      margin: 0 0.35rem 0.35rem 0;
+      text-transform: none;
+      box-shadow: none;
+      cursor: pointer;
+    }
+    .links a.btn:hover { border-color: var(--global-theme-color); color: var(--global-hover-color); }
+  }
+}
+
+// Footer -----------------------------------------------------------------
+.lab-footer {
+  margin-top: 4rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--lab-rule);
+  background: var(--lab-panel);
+  color: var(--lab-muted);
+  font-size: 0.95rem;
+
+  .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem 3rem; }
+  address { margin: 0; font-style: normal; }
+}
+
+// Phones -----------------------------------------------------------------
+@media (max-width: 767.98px) {
+  .home { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .member { gap: 1rem; }
+  .member-photo { width: 84px; height: 98px; }
+}

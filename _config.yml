@@ -1,0 +1,129 @@
+# -----------------------------------------------------------------------------
+# Lab identity: to rename the lab, change `title` and `url` here.
+# -----------------------------------------------------------------------------
+title: USF Security and Privacy Lab
+first_name: # al-folio expects these keys; `title` is used instead
+last_name: USF Security and Privacy Lab # only used in the "author" meta tag
+description: Security and privacy research lab at the University of South Florida.
+keywords: security, privacy, research lab, University of South Florida
+lang: en
+icon: 🔒 # emoji, or an image file name in assets/img/
+
+# For an organization site, url is https://<org-name>.github.io and baseurl stays empty.
+url: https://usf-security-and-privacy-lab.github.io
+baseurl: ""
+
+# Shown in the footer of every page
+contact:
+  - Bellini College of Artificial Intelligence, Cybersecurity and Computing
+  - University of South Florida
+  - 4202 E. Fowler Avenue, Tampa, FL 33620, USA
+
+# -----------------------------------------------------------------------------
+# Publications (jekyll-scholar)
+# -----------------------------------------------------------------------------
+scholar:
+  # Lab members listed here appear in bold in author lists.
+  last_name: [Kafle, Aryal]
+  first_name: [Kaushal, Madhav]
+
+  style: apa
+  locale: en
+  source: /_bibliography/
+  bibliography: papers.bib
+  bibliography_template: bib
+  bibtex_filters: [latex, smallcaps, superscript]
+  replace_strings: true
+  join_strings: true
+  query: "@*"
+  group_by: none
+  sort_by: year,month
+  order: descending
+
+# Fields used by the site that should not show up when a visitor opens "Bib"
+filtered_bibtex_keywords:
+  [abbr, abstract, additional_info, area, arxiv, award, award_name, bibtex_show, blog, code, html, pdf, poster, preview, selected, slides, supp, track, video, website]
+
+max_author_limit: # blank = always show every author
+enable_publication_thumbnails: false
+enable_publication_badges: false
+
+# -----------------------------------------------------------------------------
+# Theme
+# -----------------------------------------------------------------------------
+theme: al_folio_core
+max_width: 1000px
+navbar_fixed: true
+footer_fixed: false
+back_to_top: false
+search_enabled: false
+bib_search: false
+enable_darkmode: false
+enable_masonry: false
+enable_progressbar: false
+lazy_loading_images: true
+
+third_party_libraries:
+  google_fonts:
+    url:
+      fonts: "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+
+external_links:
+  enabled: true
+  rel: external noopener
+  target: _blank
+
+# Required by al-folio v1.x; leave as is.
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio
+    allow_remote_loader: false
+  compat:
+    bootstrap:
+      enabled: false
+
+# -----------------------------------------------------------------------------
+# Jekyll
+# -----------------------------------------------------------------------------
+collections:
+  news:
+    output: false
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+sass:
+  style: compressed
+
+include: [_pages]
+exclude:
+  - Dockerfile
+  - docker-compose.yml
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - vendor
+
+plugins: # keep the al_* entries last, as in the Gemfile
+  - jekyll-cache-bust
+  - jekyll-link-attributes
+  - jekyll-regex-replace
+  - jekyll/scholar
+  - jekyll-sitemap
+  - al_folio_core
+  - al_citations
+
+defaults:
+  - scope:
+      path: assets
+    values:
+      sitemap: false

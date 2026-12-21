@@ -1,0 +1,14 @@
+{%- comment -%} Replaces al-folio's footer. The address comes from `contact` in _config.yml. {%- endcomment -%}
+<footer class="lab-footer" role="contentinfo">
+  <div class="container">
+    <div>
+      &copy; {{ site.time | date: '%Y' }} {{ site.title }}<br>
+      Built with <a href="https://jekyllrb.com/">Jekyll</a> and <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
+    </div>
+    <address>
+      {%- for line in site.contact -%}
+        {{ line }}{% unless forloop.last %}<br>{% endunless %}
+      {%- endfor -%}
+    </address>
+  </div>
+</footer>
