@@ -18,14 +18,14 @@
 - heading: Students
   members:
     - name: Madhav Aryal
-      # role: PhD Student
+      role: PhD Student, University of South Florida
       # url: https://...
       # photo: madhav-aryal.jpg
       # details:
       #   - Research interests: ...
 
-    # - name: Sudipa ...
-    #   role: PhD Student
+    - name: Sudipa Saha
+      role: PhD Student, University of South Florida
 
 # - heading: Alumni
 #   members:

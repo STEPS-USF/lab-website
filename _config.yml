@@ -24,8 +24,8 @@ contact:
 # -----------------------------------------------------------------------------
 scholar:
   # Lab members listed here appear in bold in author lists.
-  last_name: [Kafle, Aryal]
-  first_name: [Kaushal, Madhav]
+  last_name: [Kafle, Aryal, Saha]
+  first_name: [Kaushal, Madhav, Sudipa]
 
   style: apa
   locale: en

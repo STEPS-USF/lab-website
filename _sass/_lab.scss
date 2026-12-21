@@ -140,8 +140,17 @@ h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 0.25rem; }
 }
 
 // Footer -----------------------------------------------------------------
+// On pages shorter than the window, the footer stays at the bottom.
+body.sticky-bottom-footer {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100vh;
+  > [role="main"] { padding-bottom: 4rem; }
+}
+
 .lab-footer {
-  margin-top: 4rem;
+  margin-top: auto;
   padding: 1.75rem 0;
   border-top: 1px solid var(--lab-rule);
   background: var(--lab-panel);

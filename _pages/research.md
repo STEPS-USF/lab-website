@@ -32,4 +32,4 @@ Developers rely on static analysis tools to find vulnerabilities, but those tool
 
 ## Security and privacy of LLM systems
 
-We are beginning to study the security and privacy of systems built on large language models.
+With the advancement of LLMs, we are now exploring the security and privacy implications of these powerful models.
