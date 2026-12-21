@@ -1,13 +1,33 @@
-// All of the lab's own styling. To change the site's colors, edit this block.
+// All of the lab's own styling.
+@use "sass:map";
+
+// Color scheme: set $scheme to one of the names below, save, and refresh.
+$scheme: "green-gold";
+
+$schemes: (
+  // USF green, with a gold line under the menu bar
+  "green-gold": (navbar: #006747, accent: #cfc493, link: #00694a, hover: #00432f, panel: #f6f5ef, rule: #e3e0d4, muted: #5a5f5b, title: #163d2f),
+  // Deep teal
+  "teal": (navbar: #0c3b3f, accent: #3aa99c, link: #0b766c, hover: #07504a, panel: #f1f6f5, rule: #d8e4e2, muted: #55625f, title: #0d3437),
+  // Charcoal, with amber
+  "charcoal-amber": (navbar: #25282d, accent: #e2a42b, link: #9a4d00, hover: #6e3700, panel: #f7f5f0, rule: #e5e0d6, muted: #5e5a53, title: #25282d),
+  // Burgundy, with sand
+  "burgundy": (navbar: #5b1f34, accent: #c8a96b, link: #8c2b4b, hover: #621d34, panel: #f8f4f4, rule: #eadfe1, muted: #625a5d, title: #3e1523),
+);
+
+$c: map.get($schemes, $scheme);
+
 :root {
-  --lab-navbar: #00305c;
-  --lab-panel: #f3f5f9;
-  --lab-rule: #dfe3e8;
-  --lab-muted: #5a6470;
+  --lab-navbar: #{map.get($c, navbar)};
+  --lab-accent: #{map.get($c, accent)}; // the line under the menu bar and above the news box
+  --lab-panel: #{map.get($c, panel)};
+  --lab-rule: #{map.get($c, rule)};
+  --lab-muted: #{map.get($c, muted)};
+  --lab-title: #{map.get($c, title)}; // paper titles
 
   --global-text-color: #22272e;
-  --global-theme-color: #1a6aa3; // links
-  --global-hover-color: #0f4a75;
+  --global-theme-color: #{map.get($c, link)}; // links
+  --global-hover-color: #{map.get($c, hover)};
   --global-divider-color: var(--lab-rule);
   --global-code-bg-color: var(--lab-panel);
 }
@@ -34,10 +54,17 @@ h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 0.25rem; }
 // Navbar -----------------------------------------------------------------
 #navbar.navbar {
   background-color: var(--lab-navbar);
-  border-bottom: 0;
+  border-bottom: 3px solid var(--lab-accent);
   opacity: 1;
 
   .navbar-brand { color: #fff; font-size: 1.2rem; font-weight: 600; white-space: normal; }
+  .brand-full, .brand-short { color: inherit; } // the theme colors every span with the body text color
+  .brand-short { display: none; }
+  // The full lab name and the menu fit on one line only from 992px up.
+  @media (max-width: 991.98px) {
+    .brand-full { display: none; }
+    .brand-short { display: inline; }
+  }
   .nav-link { color: rgba(255, 255, 255, 0.78); }
   .nav-link:hover, .nav-item.active > .nav-link { color: #fff; }
   .nav-item.active > .nav-link { font-weight: 600; }
@@ -67,6 +94,7 @@ h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 0.25rem; }
 .home-news {
   background: var(--lab-panel);
   border: 1px solid var(--lab-rule);
+  border-top: 3px solid var(--lab-accent);
   border-radius: 4px;
   padding: 1.1rem 1.25rem;
   font-size: 1rem;
@@ -112,7 +140,7 @@ h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 0.25rem; }
     .row { display: block; margin: 0; }
     .row > div { max-width: none; width: auto; padding: 0; }
 
-    .title { font-weight: 600; color: #1d2c45; font-size: 1.1rem; }
+    .title { font-weight: 600; color: var(--lab-title); font-size: 1.1rem; }
     .author > em { border-bottom: 0; font-weight: 600; } // lab members
     .periodical { font-style: italic; }
     .periodical em { font-style: inherit; }

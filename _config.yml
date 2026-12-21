@@ -1,11 +1,12 @@
 # -----------------------------------------------------------------------------
-# Lab identity: to rename the lab, change `title` and `url` here.
+# Lab identity: to rename the lab, change `title`, `short_title` and `url` here.
 # -----------------------------------------------------------------------------
-title: USF Security and Privacy Lab
+title: "Security & Trust in Emerging Platforms & Software (STEPS)"
+short_title: STEPS # shown in the navbar on narrow screens, where the full name does not fit
 first_name: # al-folio expects these keys; `title` is used instead
-last_name: USF Security and Privacy Lab # only used in the "author" meta tag
-description: Security and privacy research lab at the University of South Florida.
-keywords: security, privacy, research lab, University of South Florida
+last_name: "Security & Trust in Emerging Platforms & Software (STEPS)" # only used in the "author" meta tag
+description: "STEPS: Security & Trust in Emerging Platforms & Software, a research lab at the University of South Florida."
+keywords: STEPS, security, privacy, trust, research lab, University of South Florida
 lang: en
 icon: 🔒 # emoji, or an image file name in assets/img/
 
